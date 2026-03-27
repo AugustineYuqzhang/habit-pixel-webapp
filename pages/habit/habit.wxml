@@ -1,0 +1,126 @@
+<!-- pages/habit/habit.wxml -->
+<view class="pixel-container">
+  <view class="pixel-title">📋 习惯管理</view>
+  
+  <!-- 添加新习惯 -->
+  <view class="add-habit-section">
+    <input 
+      class="habit-input"
+      placeholder="输入新习惯名称，如：早起、阅读..."
+      value="{{newHabitName}}"
+      bindinput="onHabitNameInput"
+      bindconfirm="addHabit"
+    />
+    <button class="pixel-btn" bindtap="addHabit">添加习惯</button>
+  </view>
+
+  <!-- 过滤器 -->
+  <view class="filter-section">
+    <view 
+      class="filter-btn {{filter === 'all' ? 'active' : ''}}"
+      data-filter="all"
+      bindtap="setFilter"
+    >
+      全部
+    </view>
+    <view 
+      class="filter-btn {{filter === 'active' ? 'active' : ''}}"
+      data-filter="active"
+      bindtap="setFilter"
+    >
+      进行中
+    </view>
+    <view 
+      class="filter-btn {{filter === 'completed' ? 'active' : ''}}"
+      data-filter="completed"
+      bindtap="setFilter"
+    >
+      已完成
+    </view>
+  </view>
+</view>
+
+<!-- 习惯列表 -->
+<view class="pixel-container" wx:if="{{filteredHabits().length > 0}}">
+  <view class="habits-list">
+    <view class="pixel-list-item" wx:for="{{filteredHabits()}}" wx:key="id">
+      <view class="habit-main">
+        <view class="habit-header">
+          <text class="habit-name">{{item.name}}</text>
+          <view class="habit-meta">
+            <text class="habit-streak">🔥 {{item.streak}}天</text>
+            <text class="habit-category">{{item.category}}</text>
+          </view>
+        </view>
+        
+        <view class="habit-progress">
+          <text class="last-completed" wx:if="{{item.lastCompleted}}">
+            上次完成: {{item.lastCompleted ? formatTime(new Date(item.lastCompleted), 'MM-DD HH:mm') : '从未'}}
+          </text>
+          <text class="never-completed" wx:else>还未开始打卡</text>
+        </view>
+      </view>
+      
+      <view class="habit-actions">
+        <button 
+          class="pixel-btn {{item.completed ? 'pixel-btn-success' : ''}}"
+          size="mini"
+          data-id="{{item.id}}"
+          bindtap="toggleHabit"
+        >
+          {{item.completed ? '已完成' : '打卡'}}
+        </button>
+        <button 
+          class="pixel-btn pixel-btn-warning"
+          size="mini"
+          data-id="{{item.id}}"
+          bindtap="editHabit"
+        >
+          编辑
+        </button>
+        <button 
+          class="pixel-btn pixel-btn-danger"
+          size="mini"
+          data-id="{{item.id}}"
+          bindtap="deleteHabit"
+        >
+          删除
+        </button>
+      </view>
+    </view>
+  </view>
+</view>
+
+<view class="pixel-container" wx:else>
+  <view class="empty-state">
+    <text class="empty-text">还没有习惯哦～</text>
+    <text class="empty-tip">添加第一个习惯开始你的冒险吧！</text>
+  </view>
+</view>
+
+<!-- 统计和操作 -->
+<view class="pixel-container">
+  <view class="stats-section">
+    <view class="stat">
+      <text class="stat-value">{{habits.length}}</text>
+      <text class="stat-label">总习惯数</text>
+    </view>
+    <view class="stat">
+      <text class="stat-value">{{habits.filter(h => h.completed).length}}</text>
+      <text class="stat-label">今日完成</text>
+    </view>
+    <view class="stat">
+      <text class="stat-value">{{habits.reduce((sum, h) => sum + h.streak, 0)}}</text>
+      <text class="stat-label">总坚持天数</text>
+    </view>
+  </view>
+  
+  <button class="pixel-btn pixel-btn-warning" bindtap="resetAllHabits">
+    重置今日状态
+  </button>
+</view>
+
+<!-- 提示 -->
+<view class="tip">
+  <text>💡 提示：连续打卡可以获得更多金币奖励！</text>
+</view>
