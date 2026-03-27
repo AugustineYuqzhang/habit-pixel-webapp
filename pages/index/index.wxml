@@ -1,0 +1,107 @@
+<!-- pages/index/index.wxml -->
+<view class="pixel-container">
+  <!-- 用户信息栏 -->
+  <view class="user-header">
+    <view class="pixel-title">🏠 像素习惯大冒险</view>
+    <view class="user-stats">
+      <view class="stat-item">
+        <text class="coin">💰</text>
+        <text class="stat-value">{{coins}}</text>
+        <text class="stat-label">金币</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">Lv.{{level}}</text>
+        <text class="stat-label">等级</text>
+      </view>
+      <view class="stat-item">
+        <text class="stat-value">{{completedToday}}/{{todayHabits.length}}</text>
+        <text class="stat-label">今日完成</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 进度条 -->
+  <view class="progress-section">
+    <text>经验值: {{experience}}/{{level * 100}}</text>
+    <view class="pixel-progress">
+      <view class="pixel-progress-bar" style="width: {{(experience / (level * 100)) * 100}}%"></view>
+    </view>
+  </view>
+</view>
+
+<!-- 今日习惯快速打卡 -->
+<view class="pixel-container" wx:if="{{todayHabits.length > 0}}">
+  <view class="section-title">📋 今日习惯</view>
+  <view class="habits-list">
+    <view class="pixel-list-item" wx:for="{{todayHabits}}" wx:key="id">
+      <view class="habit-info">
+        <text class="habit-name">{{item.name}}</text>
+        <text class="habit-streak">连续{{item.streak || 0}}天</text>
+      </view>
+      <button 
+        class="pixel-btn pixel-btn-success" 
+        size="mini"
+        data-id="{{item.id}}"
+        bindtap="quickCheckIn"
+      >
+        {{item.completed ? '已完成' : '打卡'}}
+      </button>
+    </view>
+  </view>
+</view>
+
+<view class="pixel-container" wx:else>
+  <view class="section-title">📋 今日习惯</view>
+  <text>还没有设置习惯哦~</text>
+  <button class="pixel-btn" bindtap="goToHabits">去添加习惯</button>
+</view>
+
+<!-- 愿望怪兽 -->
+<view class="pixel-container" wx:if="{{wishes.length > 0}}">
+  <view class="section-title">🎯 正在攻击的愿望</view>
+  <view class="wishes-list">
+    <view class="pixel-list-item" wx:for="{{wishes}}" wx:key="id">
+      <view class="wish-info">
+        <text class="wish-name">{{item.name}}</text>
+        <view class="monster-hp">
+          <text>HP: {{item.hp}}/{{item.maxHp}}</text>
+          <view class="pixel-progress">
+            <view class="pixel-progress-bar" style="width: {{(item.hp / item.maxHp) * 100}}%"></view>
+          </view>
+        </view>
+      </view>
+      <button 
+        class="pixel-btn pixel-btn-warning" 
+        size="mini"
+        data-id="{{item.id}}"
+        bindtap="quickAttack"
+        wx:if="{{!item.completed}}"
+      >
+        攻击
+      </button>
+      <text class="completed-text" wx:else>已完成</text>
+    </view>
+  </view>
+  <button class="pixel-btn" bindtap="goToWishes">查看所有愿望</button>
+</view>
+
+<view class="pixel-container" wx:else>
+  <view class="section-title">🎯 愿望清单</view>
+  <text>还没有愿望哦~</text>
+  <button class="pixel-btn" bindtap="goToWishes">去添加愿望</button>
+</view>
+
+<!-- 快速导航 -->
+<view class="pixel-container">
+  <view class="section-title">🚀 快速开始</view>
+  <view class="quick-nav">
+    <button class="pixel-btn" bindtap="goToHabits">管理习惯</button>
+    <button class="pixel-btn" bindtap="goToWishes">愿望清单</button>
+    <button class="pixel-btn" bindtap="goToShop">装备商店</button>
+  </view>
+</view>
+
+<!-- 底部提示 -->
+<view class="tip">
+  <text>每天坚持打卡，积累金币，打败愿望怪兽！</text>
+</view>

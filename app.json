@@ -1,0 +1,56 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/habit/habit",
+    "pages/wish/wish",
+    "pages/shop/shop",
+    "pages/profile/profile"
+  ],
+  "window": {
+    "backgroundTextStyle": "light",
+    "navigationBarBackgroundColor": "#4A90E2",
+    "navigationBarTitleText": "像素习惯大冒险",
+    "navigationBarTextStyle": "white"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#4A90E2",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "iconPath": "images/tab/home.png",
+        "selectedIconPath": "images/tab/home_active.png",
+        "text": "首页"
+      },
+      {
+        "pagePath": "pages/habit/habit",
+        "iconPath": "images/tab/habit.png",
+        "selectedIconPath": "images/tab/habit_active.png",
+        "text": "习惯"
+      },
+      {
+        "pagePath": "pages/wish/wish",
+        "iconPath": "images/tab/wish.png",
+        "selectedIconPath": "images/tab/wish_active.png",
+        "text": "愿望"
+      },
+      {
+        "pagePath": "pages/shop/shop",
+        "iconPath": "images/tab/shop.png",
+        "selectedIconPath": "images/tab/shop_active.png",
+        "text": "商店"
+      },
+      {
+        "pagePath": "pages/profile/profile",
+        "iconPath": "images/tab/profile.png",
+        "selectedIconPath": "images/tab/profile_active.png",
+        "text": "我的"
+      }
+    ]
+  },
+  "style": "v2",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

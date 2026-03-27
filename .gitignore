@@ -1,0 +1,51 @@
+# 微信小程序
+project.config.json
+*.user.*
+*.workspace.*
+*.tmp.*
+*.swp
+
+# 依赖目录
+node_modules/
+miniprogram_npm/
+
+# 日志文件
+*.log
+logs/
+
+# 运行时数据
+.local/
+.DS_Store
+Thumbs.db
+
+# 编辑器文件
+.vscode/
+.idea/
+*.sublime-*
+
+# 操作系统文件
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# 测试文件
+__test__/
+*.test.js
+*.spec.js
+
+# 环境变量
+.env
+.env.local
+.env.*.local
+
+# 构建输出
+dist/
+build/
+
+# 临时文件
+tmp/
+temp/

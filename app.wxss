@@ -1,0 +1,149 @@
+/* app.wxss - 像素风格全局样式 */
+
+/* 像素字体导入（需要网络字体，这里使用系统等宽字体模拟） */
+@font-face {
+  font-family: 'PixelFont';
+  src: url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+}
+
+/* 基础样式 */
+page {
+  font-family: 'Courier New', Courier, monospace;
+  background-color: #f0f8ff;
+  color: #333;
+  line-height: 1.6;
+}
+
+/* 像素风格容器 */
+.pixel-container {
+  border: 4px solid #333;
+  border-image: repeating-linear-gradient(45deg, #333, #333 10px, #666 10px, #666 20px) 4;
+  background-color: #fff;
+  padding: 16px;
+  margin: 16px;
+  box-shadow: 8px 8px 0px rgba(0, 0, 0, 0.2);
+}
+
+/* 像素风格按钮 */
+.pixel-btn {
+  background-color: #4A90E2;
+  color: white;
+  border: 3px solid #333;
+  padding: 12px 24px;
+  font-weight: bold;
+  font-size: 16px;
+  text-align: center;
+  box-shadow: 4px 4px 0px rgba(0, 0, 0, 0.2);
+  transition: all 0.1s;
+  margin: 8px;
+}
+
+.pixel-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px rgba(0, 0, 0, 0.2);
+}
+
+.pixel-btn-success {
+  background-color: #7ED321;
+}
+
+.pixel-btn-warning {
+  background-color: #F5A623;
+}
+
+.pixel-btn-danger {
+  background-color: #D0021B;
+}
+
+/* 像素风格标题 */
+.pixel-title {
+  font-size: 24px;
+  font-weight: bold;
+  color: #333;
+  text-shadow: 2px 2px 0px #4A90E2;
+  margin-bottom: 16px;
+  text-align: center;
+}
+
+/* 像素风格列表项 */
+.pixel-list-item {
+  border: 2px solid #333;
+  background-color: #fff;
+  padding: 12px;
+  margin-bottom: 12px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+/* 像素风格进度条 */
+.pixel-progress {
+  height: 20px;
+  border: 2px solid #333;
+  background-color: #eee;
+  overflow: hidden;
+}
+
+.pixel-progress-bar {
+  height: 100%;
+  background-color: #4A90E2;
+  transition: width 0.3s;
+}
+
+/* 像素风格怪兽 */
+.monster {
+  width: 100px;
+  height: 100px;
+  background-color: #FF6B6B;
+  border: 4px solid #333;
+  position: relative;
+  margin: 0 auto;
+}
+
+.monster::before {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border: 2px solid #333;
+  top: 20px;
+  left: 20px;
+}
+
+.monster::after {
+  content: '';
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background-color: white;
+  border: 2px solid #333;
+  top: 20px;
+  right: 20px;
+}
+
+/* 金币样式 */
+.coin {
+  display: inline-block;
+  width: 24px;
+  height: 24px;
+  background-color: #FFD700;
+  border: 2px solid #B8860B;
+  border-radius: 50%;
+  text-align: center;
+  line-height: 24px;
+  font-weight: bold;
+  margin: 0 4px;
+}
+
+/* 响应式调整 */
+@media (max-width: 750px) {
+  .pixel-container {
+    margin: 8px;
+    padding: 12px;
+  }
+  
+  .pixel-title {
+    font-size: 20px;
+  }
+}

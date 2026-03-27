@@ -1,0 +1,127 @@
+/* pages/index/index.wxss */
+
+.user-header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+.user-stats {
+  display: flex;
+  justify-content: space-around;
+  margin-top: 20px;
+}
+
+.stat-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.stat-value {
+  font-size: 24px;
+  font-weight: bold;
+  color: #4A90E2;
+  margin: 4px 0;
+}
+
+.stat-label {
+  font-size: 12px;
+  color: #7A7E83;
+}
+
+.progress-section {
+  margin-top: 20px;
+}
+
+.progress-section text {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+}
+
+.section-title {
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 16px;
+  color: #333;
+  border-left: 4px solid #4A90E2;
+  padding-left: 8px;
+}
+
+.habits-list, .wishes-list {
+  margin-top: 12px;
+}
+
+.habit-info, .wish-info {
+  flex: 1;
+}
+
+.habit-name, .wish-name {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+
+.habit-streak {
+  font-size: 12px;
+  color: #7A7E83;
+}
+
+.monster-hp {
+  margin-top: 8px;
+}
+
+.monster-hp text {
+  display: block;
+  font-size: 12px;
+  margin-bottom: 4px;
+}
+
+.completed-text {
+  color: #7ED321;
+  font-weight: bold;
+  padding: 4px 12px;
+  border: 2px solid #7ED321;
+}
+
+.quick-nav {
+  display: flex;
+  justify-content: space-around;
+  flex-wrap: wrap;
+}
+
+.quick-nav .pixel-btn {
+  margin: 8px;
+  flex: 1;
+  min-width: 100px;
+}
+
+.tip {
+  text-align: center;
+  margin: 20px;
+  padding: 12px;
+  background-color: #E3F2FD;
+  border: 2px dashed #4A90E2;
+  color: #333;
+  font-size: 14px;
+}
+
+/* 响应式调整 */
+@media (max-width: 750px) {
+  .user-stats {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .stat-item {
+    margin-bottom: 12px;
+  }
+  
+  .quick-nav {
+    flex-direction: column;
+  }
+  
+  .quick-nav .pixel-btn {
+    margin: 4px 0;
+  }
+}
